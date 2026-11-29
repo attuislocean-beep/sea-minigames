@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>바다 미니게임</title>
+<style>
+:root{--bg:#0A2229;--panel:#12333D;--line:#1F4A57;--ink:#EAF6F8;--soft:#9CC3CC;--go:#1F8A5B}
+@media (prefers-color-scheme:light){:root{--bg:#0A2229}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;padding:24px 16px 40px}
+main{max-width:560px;margin:0 auto}
+h1{font-size:28px;margin:8px 0 6px}
+p.lead{margin:0 0 22px;color:var(--soft);line-height:1.6}
+a.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--go)}
+a.card b{display:block;font-size:20px;margin-bottom:4px}
+a.card span{color:var(--soft);font-size:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+<h1>바다 미니게임</h1>
+<p class="lead">바다 생물과 함께하는 1분짜리 대결 게임입니다. 누구나 가볍게 즐길 수 있습니다.</p>
+<a class="card" href="puffer.html"><b>복어 빵빵이 대결</b><span>두 복어가 동시에 부풀고, 먼저 터지는 쪽이 이깁니다.</span></a>
+<a class="card" href="bubble.html"><b>물방울 결투</b><span>먹물이가 모은 물방울로 빵빵이를 맞히세요.</span></a>
+<a class="card" href="crab.html"><b>집게돌이 갯벌 대결</b><span>밀물이 오기 전에 조개를 주워 바구니에 넣으세요.</span></a>
+</main>
+</body>
+</html>
