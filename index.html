@@ -20,11 +20,33 @@ a.card span{color:var(--soft);font-size:14px;line-height:1.5}
 </head>
 <body>
 <main>
-<h1>바다 미니게임</h1>
-<p class="lead">바다 생물과 함께하는 1분짜리 대결 게임입니다. 누구나 가볍게 즐길 수 있습니다.</p>
-<a class="card" href="puffer.html"><b>복어 빵빵이 대결</b><span>두 복어가 동시에 부풀고, 먼저 터지는 쪽이 이깁니다.</span></a>
-<a class="card" href="bubble.html"><b>물방울 결투</b><span>먹물이가 모은 물방울로 빵빵이를 맞히세요.</span></a>
-<a class="card" href="crab.html"><b>집게돌이 갯벌 대결</b><span>밀물이 오기 전에 조개를 주워 바구니에 넣으세요.</span></a>
+<h1 data-i18n="title">바다 미니게임</h1>
+<p class="lead" data-i18n="lead">바다 생물과 함께하는 1분짜리 대결 게임입니다. 누구나 가볍게 즐길 수 있습니다.</p>
+<a class="card" href="puffer.html"><b data-i18n="p">복어 빵빵이 대결</b><span data-i18n="pd">두 복어가 동시에 부풀고, 먼저 터지는 쪽이 이깁니다.</span></a>
+<a class="card" href="bubble.html"><b data-i18n="b">물방울 결투</b><span data-i18n="bd">먹물이가 모은 물방울로 빵빵이를 맞히세요.</span></a>
+<a class="card" href="crab.html"><b data-i18n="c">집게돌이 갯벌 대결</b><span data-i18n="cd">밀물이 오기 전에 조개를 주워 바구니에 넣으세요.</span></a>
 </main>
+<script>
+window.L=(function(){var l='';try{l=localStorage.getItem('lang')||''}catch(e){}
+if(l!=='ko'&&l!=='en')l=/^ko/i.test(navigator.language||'')?'ko':'en';return l})();
+window.D={ko:{},en:{}};
+window.L10n=function(k){var s=D[L]&&D[L][k];if(s==null)s=D.ko[k];if(s==null)s=k;for(var i=1;i<arguments.length;i++)s=s.split('{'+(i-1)+'}').join(arguments[i]);return s};
+window.applyI18n=function(){
+document.documentElement.lang=L;document.title=L10n('title');
+[].forEach.call(document.querySelectorAll('[data-i18n]'),function(e){e.textContent=L10n(e.getAttribute('data-i18n'))});
+[].forEach.call(document.querySelectorAll('[data-i18n-html]'),function(e){e.innerHTML=L10n(e.getAttribute('data-i18n-html'))});
+[].forEach.call(document.querySelectorAll('[data-i18n-aria]'),function(e){e.setAttribute('aria-label',L10n(e.getAttribute('data-i18n-aria')))});
+var host=document.querySelector('.wrap')||document.querySelector('main');
+if(host&&!document.getElementById('langBtn')){var d=document.createElement('div');d.style.cssText='text-align:right;margin:0 0 4px';
+var b=document.createElement('button');b.id='langBtn';b.type='button';b.textContent=L==='ko'?'English':'한국어';b.setAttribute('aria-label',L==='ko'?'Switch to English':'한국어로 전환');
+b.style.cssText='font:inherit;font-size:13px;font-weight:700;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid #1F4C58;background:#12343E;color:#EAF6F7;cursor:pointer;touch-action:manipulation';
+b.onclick=function(){try{localStorage.setItem('lang',L==='ko'?'en':'ko')}catch(e){}location.reload()};
+d.appendChild(b);host.insertBefore(d,host.firstChild)}};
+</script>
+<script>
+Object.assign(D.ko,{"title": "바다 미니게임", "lead": "바다 생물과 함께하는 1분짜리 대결 게임입니다. 누구나 가볍게 즐길 수 있습니다.", "p": "복어 빵빵이 대결", "pd": "두 복어가 동시에 부풀고, 먼저 터지는 쪽이 이깁니다.", "b": "물방울 결투", "bd": "먹물이가 모은 물방울로 빵빵이를 맞히세요.", "c": "집게돌이 갯벌 대결", "cd": "밀물이 오기 전에 조개를 주워 바구니에 넣으세요."});
+Object.assign(D.en,{"title": "Sea Mini Games", "lead": "Quick one-minute duels with sea creatures. Easy for anyone to enjoy.", "p": "Puffi Showdown", "pd": "Two pufferfish swell at once, and the first to pop wins the round.", "b": "Bubble Duel", "bd": "Hit Puffi with the bubbles Inki charges up.", "c": "Pinchi's Mudflat Duel", "cd": "Pick up clams and basket them before the tide comes in."});
+applyI18n();
+</script>
 </body>
 </html>

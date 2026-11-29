@@ -60,43 +60,65 @@ kbd{font-family:var(--font);background:var(--panel-line);border-radius:4px;paddi
 
 <div class="wrap">
   <div>
-    <h1>물방울 결투</h1>
-    <p class="sub">먹물이가 빵빵이의 물방울을 터뜨리고, 빵빵이를 맞히면 이깁니다. 5판 합산 점수로 겨룹니다.</p>
+    <h1 data-i18n="title">물방울 결투</h1>
+    <p class="sub" data-i18n="sub">먹물이가 빵빵이의 물방울을 터뜨리고, 빵빵이를 맞히면 이깁니다. 5판 합산 점수로 겨룹니다.</p>
   </div>
 
   <div class="score" aria-live="polite">
-    <div class="side"><span class="name">먹물이 (나)</span><span class="pts" id="ptsMe">0</span></div>
-    <div class="round"><b id="roundNo">1 / 5판</b><span id="roundTxt">준비</span></div>
-    <div class="side r"><span class="pts" id="ptsCpu">0</span><span class="name">빵빵이</span></div>
+    <div class="side"><span class="name" data-i18n="nameMe">먹물이 (나)</span><span class="pts" id="ptsMe">0</span></div>
+    <div class="round"><b id="roundNo" data-i18n="round1">1 / 5판</b><span id="roundTxt" data-i18n="ready">준비</span></div>
+    <div class="side r"><span class="pts" id="ptsCpu">0</span><span class="name" data-i18n="nameCpu">빵빵이</span></div>
   </div>
 
   <div class="stage">
-    <canvas id="cv" aria-label="물방울 결투 게임 화면"></canvas>
+    <canvas id="cv" data-i18n-aria="cvAria" aria-label="물방울 결투 게임 화면"></canvas>
     <div class="overlay" id="overlay">
-      <h2 id="ovTitle">먹물이 대 빵빵이</h2>
-      <p id="ovText">버튼을 누르고 있으면 물방울이 커지고, 떼면 날아갑니다. 큰 물방울은 세지만 느립니다.</p>
-      <button class="btn" id="ovBtn" type="button">결투 시작</button>
+      <h2 id="ovTitle" data-i18n="ovTitle">먹물이 대 빵빵이</h2>
+      <p id="ovText" data-i18n="ovText">버튼을 누르고 있으면 물방울이 커지고, 떼면 날아갑니다. 큰 물방울은 세지만 느립니다.</p>
+      <button class="btn" id="ovBtn" type="button" data-i18n="start">결투 시작</button>
     </div>
   </div>
 
   <div class="controls">
     <div class="move">
-      <button class="btn alt" id="up" type="button" aria-label="위로 이동">▲</button>
-      <button class="btn alt" id="down" type="button" aria-label="아래로 이동">▼</button>
+      <button class="btn alt" id="up" type="button" data-i18n-aria="upAria" aria-label="위로 이동">▲</button>
+      <button class="btn alt" id="down" type="button" data-i18n-aria="downAria" aria-label="아래로 이동">▼</button>
     </div>
     <div class="charge">
-      <button class="btn hot" id="charge" type="button" style="width:100%">꾹 눌러서 충전, 떼면 발사</button>
+      <button class="btn hot" id="charge" type="button" style="width:100%" data-i18n="charge">꾹 눌러서 충전, 떼면 발사</button>
       <div class="gauge" aria-hidden="true"><i id="gauge"></i></div>
     </div>
   </div>
 
   <ul class="rules">
-    <li><b>작은 물방울</b>은 빠르고 약합니다. 빵빵이에게 닿기만 하면 됩니다.</li>
-    <li><b>큰 물방울</b>은 느리지만 상대 물방울을 부딪혀 터뜨리고 살아남습니다.</li>
-    <li><b>조작</b> 위아래 이동은 <kbd>W</kbd> <kbd>S</kbd> 또는 <kbd>↑</kbd> <kbd>↓</kbd>, 충전과 발사는 <kbd>Space</kbd> 키입니다. 물방울은 한 번에 하나만 쏠 수 있습니다.</li>
+    <li data-i18n-html="r1"><b>작은 물방울</b>은 빠르고 약합니다. 빵빵이에게 닿기만 하면 됩니다.</li>
+    <li data-i18n-html="r2"><b>큰 물방울</b>은 느리지만 상대 물방울을 부딪혀 터뜨리고 살아남습니다.</li>
+    <li data-i18n-html="r3"><b>조작</b> 위아래 이동은 <kbd>W</kbd> <kbd>S</kbd> 또는 <kbd>↑</kbd> <kbd>↓</kbd>, 충전과 발사는 <kbd>Space</kbd> 키입니다. 물방울은 한 번에 하나만 쏠 수 있습니다.</li>
   </ul>
 </div>
 
+<script>
+window.L=(function(){var l='';try{l=localStorage.getItem('lang')||''}catch(e){}
+if(l!=='ko'&&l!=='en')l=/^ko/i.test(navigator.language||'')?'ko':'en';return l})();
+window.D={ko:{},en:{}};
+window.L10n=function(k){var s=D[L]&&D[L][k];if(s==null)s=D.ko[k];if(s==null)s=k;for(var i=1;i<arguments.length;i++)s=s.split('{'+(i-1)+'}').join(arguments[i]);return s};
+window.applyI18n=function(){
+document.documentElement.lang=L;document.title=L10n('title');
+[].forEach.call(document.querySelectorAll('[data-i18n]'),function(e){e.textContent=L10n(e.getAttribute('data-i18n'))});
+[].forEach.call(document.querySelectorAll('[data-i18n-html]'),function(e){e.innerHTML=L10n(e.getAttribute('data-i18n-html'))});
+[].forEach.call(document.querySelectorAll('[data-i18n-aria]'),function(e){e.setAttribute('aria-label',L10n(e.getAttribute('data-i18n-aria')))});
+var host=document.querySelector('.wrap')||document.querySelector('main');
+if(host&&!document.getElementById('langBtn')){var d=document.createElement('div');d.style.cssText='text-align:right;margin:0 0 4px';
+var b=document.createElement('button');b.id='langBtn';b.type='button';b.textContent=L==='ko'?'English':'한국어';b.setAttribute('aria-label',L==='ko'?'Switch to English':'한국어로 전환');
+b.style.cssText='font:inherit;font-size:13px;font-weight:700;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid #1F4C58;background:#12343E;color:#EAF6F7;cursor:pointer;touch-action:manipulation';
+b.onclick=function(){try{localStorage.setItem('lang',L==='ko'?'en':'ko')}catch(e){}location.reload()};
+d.appendChild(b);host.insertBefore(d,host.firstChild)}};
+</script>
+<script>
+Object.assign(D.ko,{"title": "물방울 결투", "sub": "먹물이가 빵빵이의 물방울을 터뜨리고, 빵빵이를 맞히면 이깁니다. 5판 합산 점수로 겨룹니다.", "nameMe": "먹물이 (나)", "nameCpu": "빵빵이", "round1": "1 / 5판", "roundOf": "{0} / {1}판", "ready": "준비", "cvAria": "물방울 결투 게임 화면", "ovTitle": "먹물이 대 빵빵이", "ovText": "버튼을 누르고 있으면 물방울이 커지고, 떼면 날아갑니다. 큰 물방울은 세지만 느립니다.", "start": "결투 시작", "upAria": "위로 이동", "downAria": "아래로 이동", "charge": "꾹 눌러서 충전, 떼면 발사", "r1": "<b>작은 물방울</b>은 빠르고 약합니다. 빵빵이에게 닿기만 하면 됩니다.", "r2": "<b>큰 물방울</b>은 느리지만 상대 물방울을 부딪혀 터뜨리고 살아남습니다.", "r3": "<b>조작</b> 위아래 이동은 <kbd>W</kbd> <kbd>S</kbd> 또는 <kbd>↑</kbd> <kbd>↓</kbd>, 충전과 발사는 <kbd>Space</kbd> 키입니다. 물방울은 한 번에 하나만 쏠 수 있습니다.", "playing": "진행 중", "hitCpu": "명중! 빵빵이가 맞았다", "hitMe": "으악! 먹물이가 맞았다", "winMe": "먹물이 승", "winCpu": "빵빵이 승", "tWin": "먹물이 승리!", "tLose": "빵빵이 승리!", "tDraw": "무승부!", "xWin": "최종 {0} 대 {1}. 바다의 물방울왕은 먹물이입니다.", "xLose": "최종 {0} 대 {1}. 빵빵이가 빵빵하게 이겼습니다. 다시 도전해 보세요.", "xDraw": "최종 {0} 대 {1}. 승부가 나지 않았습니다.", "final": "최종 결과", "again": "다시 하기", "hint": "Space 또는 충전 버튼을 꾹 누르세요"});
+Object.assign(D.en,{"title": "Bubble Duel", "sub": "Inki pops Puffi's bubbles, and hitting Puffi wins the round. Scores add up over 5 rounds.", "nameMe": "Inki (me)", "nameCpu": "Puffi", "round1": "Round 1/5", "roundOf": "Round {0}/{1}", "ready": "Ready", "cvAria": "Bubble duel game screen", "ovTitle": "Inki vs Puffi", "ovText": "Hold the button to grow a bubble and release to fire it. Big bubbles are strong but slow.", "start": "Start duel", "upAria": "Move up", "downAria": "Move down", "charge": "Hold to charge, release to fire", "r1": "<b>Small bubbles</b> are fast and weak. They only need to touch Puffi.", "r2": "<b>Big bubbles</b> are slow, but they smash the rival's bubble and survive.", "r3": "<b>Controls</b> Move up/down with <kbd>W</kbd> <kbd>S</kbd> or <kbd>↑</kbd> <kbd>↓</kbd>, charge and fire with <kbd>Space</kbd>. Only one bubble can be in flight at a time.", "playing": "In progress", "hitCpu": "Direct hit! Puffi is hit", "hitMe": "Ouch! Inki is hit", "winMe": "Inki wins", "winCpu": "Puffi wins", "tWin": "Inki wins!", "tLose": "Puffi wins!", "tDraw": "Draw!", "xWin": "Final {0} to {1}. Inki is the bubble king of the sea.", "xLose": "Final {0} to {1}. Puffi wins big. Try again!", "xDraw": "Final {0} to {1}. No winner this time.", "final": "Final result", "again": "Play again", "hint": "Hold Space or the charge button"});
+applyI18n();
+</script>
 <script>
 (function(){
   var W=960,H=540,ROUNDS=5;
@@ -145,16 +167,16 @@ kbd{font-family:var(--font);background:var(--panel-line);border-radius:4px;paddi
     bubbles=[];drops=[];
     cpu.wait=.8+Math.random()*.6;
     phase='play';msg='';
-    roundNo.textContent=round+' / '+ROUNDS+'판';
-    roundTxt.textContent='진행 중';
+    roundNo.textContent=L10n('roundOf',round,ROUNDS);
+    roundTxt.textContent=L10n('playing');
     overlay.hidden=true;
   }
   function showOverlay(title,text,btn){ovTitle.textContent=title;ovText.textContent=text;ovBtn.textContent=btn;overlay.hidden=false;ovBtn.focus({preventScroll:true})}
 
   function endRound(meWon){
     phase='between';between=1.7;
-    if(meWon){winsMe++;msg='명중! 빵빵이가 맞았다';msgColor='#FFE08A';roundTxt.textContent='먹물이 승'}
-    else{winsCpu++;msg='으악! 먹물이가 맞았다';msgColor='#FFB38A';roundTxt.textContent='빵빵이 승'}
+    if(meWon){winsMe++;msg=L10n('hitCpu');msgColor='#FFE08A';roundTxt.textContent=L10n('winMe')}
+    else{winsCpu++;msg=L10n('hitMe');msgColor='#FFB38A';roundTxt.textContent=L10n('winCpu')}
     ptsMe.textContent=winsMe;ptsCpu.textContent=winsCpu;
     var loser=meWon?cpu:player;loser.hit=1;
     burst(loser.x,loser.y,34,50);pop();
@@ -162,12 +184,10 @@ kbd{font-family:var(--font);background:var(--panel-line);border-radius:4px;paddi
   function afterBetween(){
     if(round>=ROUNDS){
       phase='final';
-      var title=winsMe>winsCpu?'먹물이 승리!':(winsMe<winsCpu?'빵빵이 승리!':'무승부!');
-      var text=winsMe>winsCpu?('최종 '+winsMe+' 대 '+winsCpu+'. 바다의 물방울왕은 먹물이입니다.'):
-               winsMe<winsCpu?('최종 '+winsMe+' 대 '+winsCpu+'. 빵빵이가 빵빵하게 이겼습니다. 다시 도전해 보세요.'):
-               ('최종 '+winsMe+' 대 '+winsCpu+'. 승부가 나지 않았습니다.');
-      roundTxt.textContent='최종 결과';
-      showOverlay(title,text,'다시 하기');
+      var title=winsMe>winsCpu?L10n('tWin'):(winsMe<winsCpu?L10n('tLose'):L10n('tDraw'));
+      var text=winsMe>winsCpu?L10n('xWin',winsMe,winsCpu):winsMe<winsCpu?L10n('xLose',winsMe,winsCpu):L10n('xDraw',winsMe,winsCpu);
+      roundTxt.textContent=L10n('final');
+      showOverlay(title,text,L10n('again'));
     }else{round++;startRound()}
   }
   ovBtn.addEventListener('click',function(){
@@ -365,7 +385,7 @@ kbd{font-family:var(--font);background:var(--panel-line);border-radius:4px;paddi
     }
     if(phase==='play'&&player&&!player.charging&&!hasBubble('me')&&t%4<2.5&&round===1&&winsMe+winsCpu===0){
       ctx.font='700 20px "Noto Sans KR",sans-serif';ctx.textAlign='center';ctx.fillStyle='rgba(11,33,40,.8)';
-      ctx.fillText('Space 또는 충전 버튼을 꾹 누르세요',W/2,H-30);
+      ctx.fillText(L10n('hint'),W/2,H-30);
     }
   }
 

@@ -68,53 +68,75 @@ td.win{background:#1B4650;font-weight:700}
 
 <div class="wrap">
   <div>
-    <h1>집게돌이 갯벌 대결</h1>
-    <p class="sub">상대 집게와 같은 갯벌에서 조개를 먼저 줍고, 밀물이 오기 전에 바구니에 넣으세요. 5판 점수를 합산합니다.</p>
+    <h1 data-i18n="title">집게돌이 갯벌 대결</h1>
+    <p class="sub" data-i18n="sub">상대 집게와 같은 갯벌에서 조개를 먼저 줍고, 밀물이 오기 전에 바구니에 넣으세요. 5판 점수를 합산합니다.</p>
   </div>
 
   <div class="score" aria-live="polite">
-    <div class="side"><span class="name">나 (빨강)</span><span class="pts" id="totMe">0</span></div>
-    <div class="round"><b id="roundNo">1 / 5판</b><span id="timeTxt">준비</span></div>
-    <div class="side r"><span class="pts" id="totAi">0</span><span class="name">상대 (보라)</span></div>
+    <div class="side"><span class="name" data-i18n="nameMe">나 (빨강)</span><span class="pts" id="totMe">0</span></div>
+    <div class="round"><b id="roundNo" data-i18n="round1">1 / 5판</b><span id="timeTxt" data-i18n="ready">준비</span></div>
+    <div class="side r"><span class="pts" id="totAi">0</span><span class="name" data-i18n="nameAi">상대 (보라)</span></div>
   </div>
 
   <div class="stage">
-    <canvas id="cv" aria-label="갯벌 대결 화면"></canvas>
+    <canvas id="cv" data-i18n-aria="cvAria" aria-label="갯벌 대결 화면"></canvas>
     <div class="overlay" id="overlay">
-      <h2 id="ovTitle">집게돌이 갯벌 대결</h2>
-      <p id="ovText">바닷물이 오른쪽에서 밀려옵니다. 조개는 두 집게가 함께 쓰는 갯벌에 있어서, 먼저 도착한 쪽이 가져갑니다. 멀리 갈수록 조개 값이 크지만 돌아오는 길도 멉니다. 물에 닿으면 들고 있던 조개를 모두 잃습니다.</p>
-      <button class="btn" id="ovBtn" type="button">갯벌로 나가기</button>
+      <h2 id="ovTitle" data-i18n="title">집게돌이 갯벌 대결</h2>
+      <p id="ovText" data-i18n="ovText">바닷물이 오른쪽에서 밀려옵니다. 조개는 두 집게가 함께 쓰는 갯벌에 있어서, 먼저 도착한 쪽이 가져갑니다. 멀리 갈수록 조개 값이 크지만 돌아오는 길도 멉니다. 물에 닿으면 들고 있던 조개를 모두 잃습니다.</p>
+      <button class="btn" id="ovBtn" type="button" data-i18n="start">갯벌로 나가기</button>
     </div>
   </div>
 
   <div class="controls">
-    <button class="btn" id="pick" type="button" disabled>한 번 더 줍기</button>
-    <button class="btn back" id="back" type="button" disabled>돌아가기 (조개 저장)</button>
+    <button class="btn" id="pick" type="button" disabled data-i18n="pick">한 번 더 줍기</button>
+    <button class="btn back" id="back" type="button" disabled data-i18n="back">돌아가기 (조개 저장)</button>
   </div>
   <div class="tools">
-    <span>게·밀물 속도 · 점수 배율</span>
-    <div class="tools" role="group" aria-label="게 속도">
-      <button class="btn sp" type="button" data-s="0.8" aria-pressed="false">느리게 ×0.8</button>
-      <button class="btn sp" type="button" data-s="1" aria-pressed="true">보통 ×1</button>
-      <button class="btn sp" type="button" data-s="1.5" aria-pressed="false">빠르게 ×1.5</button>
-      <button class="btn sp" type="button" data-s="2.2" aria-pressed="false">아주 빠르게 ×2.2</button>
+    <span data-i18n="toolsLbl">게·밀물 속도 · 점수 배율</span>
+    <div class="tools" role="group" data-i18n-aria="toolsAria" aria-label="게 속도">
+      <button class="btn sp" type="button" data-s="0.8" aria-pressed="false" data-i18n="spdS">느리게 ×0.8</button>
+      <button class="btn sp" type="button" data-s="1" aria-pressed="true" data-i18n="spdN">보통 ×1</button>
+      <button class="btn sp" type="button" data-s="1.5" aria-pressed="false" data-i18n="spdF">빠르게 ×1.5</button>
+      <button class="btn sp" type="button" data-s="2.2" aria-pressed="false" data-i18n="spdX">아주 빠르게 ×2.2</button>
     </div>
   </div>
 
   <div class="tbl">
     <table>
-      <thead><tr><th>판</th><th>나</th><th>상대</th></tr></thead>
+      <thead><tr><th data-i18n="th1">판</th><th data-i18n="th2">나</th><th data-i18n="th3">상대</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
 
   <ul class="rules">
-    <li><b>조개 경쟁</b> 조개는 하나씩만 있습니다. 먼저 도착해 줍기 시작한 쪽이 가져가고, 늦게 온 쪽은 허탕을 칩니다.</li>
-    <li><b>점수</b> 조개 값은 가까운 곳이 1, 한 칸 멀어질 때마다 1씩 늘어납니다. 바구니에 넣을 때 속도 배율이 곱해지고, 속도는 판 사이에만 바꿀 수 있습니다.</li>
-    <li><b>큰 파도</b> 경고가 뜨면 서둘러 돌아오세요. 키보드: → 줍기, ← 돌아가기.</li>
+    <li data-i18n-html="r1"><b>조개 경쟁</b> 조개는 하나씩만 있습니다. 먼저 도착해 줍기 시작한 쪽이 가져가고, 늦게 온 쪽은 허탕을 칩니다.</li>
+    <li data-i18n-html="r2"><b>점수</b> 조개 값은 가까운 곳이 1, 한 칸 멀어질 때마다 1씩 늘어납니다. 바구니에 넣을 때 속도 배율이 곱해지고, 속도는 판 사이에만 바꿀 수 있습니다.</li>
+    <li data-i18n-html="r3"><b>큰 파도</b> 경고가 뜨면 서둘러 돌아오세요. 키보드: → 줍기, ← 돌아가기.</li>
   </ul>
 </div>
 
+<script>
+window.L=(function(){var l='';try{l=localStorage.getItem('lang')||''}catch(e){}
+if(l!=='ko'&&l!=='en')l=/^ko/i.test(navigator.language||'')?'ko':'en';return l})();
+window.D={ko:{},en:{}};
+window.L10n=function(k){var s=D[L]&&D[L][k];if(s==null)s=D.ko[k];if(s==null)s=k;for(var i=1;i<arguments.length;i++)s=s.split('{'+(i-1)+'}').join(arguments[i]);return s};
+window.applyI18n=function(){
+document.documentElement.lang=L;document.title=L10n('title');
+[].forEach.call(document.querySelectorAll('[data-i18n]'),function(e){e.textContent=L10n(e.getAttribute('data-i18n'))});
+[].forEach.call(document.querySelectorAll('[data-i18n-html]'),function(e){e.innerHTML=L10n(e.getAttribute('data-i18n-html'))});
+[].forEach.call(document.querySelectorAll('[data-i18n-aria]'),function(e){e.setAttribute('aria-label',L10n(e.getAttribute('data-i18n-aria')))});
+var host=document.querySelector('.wrap')||document.querySelector('main');
+if(host&&!document.getElementById('langBtn')){var d=document.createElement('div');d.style.cssText='text-align:right;margin:0 0 4px';
+var b=document.createElement('button');b.id='langBtn';b.type='button';b.textContent=L==='ko'?'English':'한국어';b.setAttribute('aria-label',L==='ko'?'Switch to English':'한국어로 전환');
+b.style.cssText='font:inherit;font-size:13px;font-weight:700;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid #1F4C58;background:#12343E;color:#EAF6F7;cursor:pointer;touch-action:manipulation';
+b.onclick=function(){try{localStorage.setItem('lang',L==='ko'?'en':'ko')}catch(e){}location.reload()};
+d.appendChild(b);host.insertBefore(d,host.firstChild)}};
+</script>
+<script>
+Object.assign(D.ko,{"spdS": "느리게 ×0.8", "spdN": "보통 ×1", "spdF": "빠르게 ×1.5", "spdX": "아주 빠르게 ×2.2", "th1": "판", "th2": "나", "th3": "상대", "rowN": "{0}판", "roundOf": "{0} / {1}판", "round1": "1 / 5판", "ready": "준비", "final": "최종 결과", "again": "다시 하기", "me": "나", "rival": "상대", "title": "집게돌이 갯벌 대결", "sub": "상대 집게와 같은 갯벌에서 조개를 먼저 줍고, 밀물이 오기 전에 바구니에 넣으세요. 5판 점수를 합산합니다.", "nameMe": "나 (빨강)", "nameAi": "상대 (보라)", "cvAria": "갯벌 대결 화면", "ovText": "바닷물이 오른쪽에서 밀려옵니다. 조개는 두 집게가 함께 쓰는 갯벌에 있어서, 먼저 도착한 쪽이 가져갑니다. 멀리 갈수록 조개 값이 크지만 돌아오는 길도 멉니다. 물에 닿으면 들고 있던 조개를 모두 잃습니다.", "start": "갯벌로 나가기", "pick": "한 번 더 줍기", "pickQ": "한 번 더 줍기 (대기 {0})", "back": "돌아가기 (조개 저장)", "toolsLbl": "게·밀물 속도 · 점수 배율", "toolsAria": "게 속도", "r1": "<b>조개 경쟁</b> 조개는 하나씩만 있습니다. 먼저 도착해 줍기 시작한 쪽이 가져가고, 늦게 온 쪽은 허탕을 칩니다.", "r2": "<b>점수</b> 조개 값은 가까운 곳이 1, 한 칸 멀어질 때마다 1씩 늘어납니다. 바구니에 넣을 때 속도 배율이 곱해지고, 속도는 판 사이에만 바꿀 수 있습니다.", "r3": "<b>큰 파도</b> 경고가 뜨면 서둘러 돌아오세요. 키보드: → 줍기, ← 돌아가기.", "queue": "다음 조개 예약 {0}", "goTip": "출발!", "backTip": "돌아간다!", "winMe": "내가 이겼다! ", "winAi": "상대가 이겼다… ", "drawT": "무승부 ", "thisRound": "이번 판 {0} : {1}", "endWin": "내가 이겼습니다!", "endLose": "상대 집게가 이겼습니다", "endDraw": "무승부입니다", "endText": "5판 합산 점수는 나 {0}점, 상대 {1}점입니다. 한 번 더 겨뤄 볼까요?", "late": "한발 늦었다!", "plus": "+{0}점", "lost": "조개 {0}개 잃음", "swept": "휩쓸림!", "tideIn": "만조까지 {0}초", "clams": " · 조개 {0}", "tide": "밀물", "bigwave": "큰 파도 주의!"});
+Object.assign(D.en,{"spdS": "Slow ×0.8", "spdN": "Normal ×1", "spdF": "Fast ×1.5", "spdX": "Very fast ×2.2", "th1": "Round", "th2": "Me", "th3": "Rival", "rowN": "R{0}", "roundOf": "Round {0}/{1}", "round1": "Round 1/5", "ready": "Ready", "final": "Final result", "again": "Play again", "me": "Me", "rival": "Rival", "title": "Pinchi's Mudflat Duel", "sub": "Grab clams before the rival crab on the same mudflat, and get them into your basket before the tide comes in. Scores add up over 5 rounds.", "nameMe": "Me (red)", "nameAi": "Rival (purple)", "cvAria": "Mudflat duel screen", "ovText": "The tide rolls in from the right. Both crabs share one mudflat, so whoever arrives first takes the clam. Farther clams are worth more, but the way back is longer. If the water touches you, you lose every clam you carry.", "start": "Head out", "pick": "Pick one more", "pickQ": "Pick one more (queued {0})", "back": "Return (save clams)", "toolsLbl": "Crab & tide speed · score multiplier", "toolsAria": "Crab speed", "r1": "<b>Clam race</b> Each clam exists only once. Whoever arrives and starts picking first gets it, and the late one comes away empty-handed.", "r2": "<b>Score</b> A clam is worth 1 near the shore and 1 more for every step farther out. The speed multiplier applies when you drop it in the basket, and speed can be changed only between rounds.", "r3": "<b>Big wave</b> When the warning appears, hurry back. Keyboard: → pick, ← return.", "queue": "Next clam queued {0}", "goTip": "Go!", "backTip": "Heading back!", "winMe": "I win! ", "winAi": "Rival wins… ", "drawT": "Draw ", "thisRound": "This round {0} : {1}", "endWin": "I win!", "endLose": "The rival crab wins", "endDraw": "It's a draw", "endText": "Total over 5 rounds: me {0}, rival {1}. Play one more?", "late": "Too late!", "plus": "+{0}", "lost": "Lost {0} clams", "swept": "Swept away!", "tideIn": "High tide in {0}s", "clams": " · clams {0}", "tide": "Tide", "bigwave": "Big wave!"});
+applyI18n();
+</script>
 <script>
 (function(){
   var spd=1,W=960,H=540,SHORE=110,CLAM_Y=410,STEP=90,MAXK=8,WALK=200,PICKT=.4,RET=260,ROUNDS=5,EDGE0=900,EDGEMIN=SHORE+38,HALF=30;
@@ -152,11 +174,11 @@ td.win{background:#1B4650;font-weight:700}
   function goPick(c){
     if(phase!=='play')return false;
     if(c.mode!=='idle'){
-      if(!c.ai&&c.queued<2&&nextFree()){c.queued++;c.hop=.25;tip(c,'다음 조개 예약 '+c.queued,.7);beep(500,.04,'triangle',.04)}
+      if(!c.ai&&c.queued<2&&nextFree()){c.queued++;c.hop=.25;tip(c,L10n('queue',c.queued),.7);beep(500,.04,'triangle',.04)}
       return false;
     }
     var k=nextFree();if(!k)return false;
-    if(!c.ai){c.hop=.25;tip(c,'출발!',.5)}
+    if(!c.ai){c.hop=.25;tip(c,L10n('goTip'),.5)}
     c.k=k;c.target=SHORE+k*STEP;c.mode='out';
     if(!c.ai)beep(380,.06,'triangle',.05);
     return true;
@@ -165,7 +187,7 @@ td.win{background:#1B4650;font-weight:700}
     if(phase!=='play'||c.x<=SHORE+1||c.mode==='back'||c.mode==='swept')return;
     if(c.mode==='pick'&&claimed[c.k]===c.id)delete claimed[c.k];
     c.mode='back';c.queued=0;
-    if(!c.ai){c.hop=.25;tip(c,'돌아간다!',.5);beep(300,.06,'triangle',.05)}
+    if(!c.ai){c.hop=.25;tip(c,L10n('backTip'),.5);beep(300,.06,'triangle',.05)}
   }
   function lockSpd(on){Array.prototype.forEach.call(spdBtns,function(b){b.disabled=on})}
   var spdBtns=document.querySelectorAll('[data-s]');
@@ -181,7 +203,7 @@ td.win{background:#1B4650;font-weight:700}
     for(var r=0;r<ROUNDS;r++){
       var row=table[r],a='-',b='-',wm='',wa='';
       if(row){a=row.me;b=row.ai;if(a>b)wm='win';else if(b>a)wa='win'}
-      h+='<tr><td>'+(r+1)+'판</td><td class="'+wm+'">'+a+'</td><td class="'+wa+'">'+b+'</td></tr>';
+      h+='<tr><td>'+L10n('rowN',r+1)+'</td><td class="'+wm+'">'+a+'</td><td class="'+wa+'">'+b+'</td></tr>';
     }
     rowsEl.innerHTML=h;
   }
@@ -194,7 +216,7 @@ td.win{background:#1B4650;font-weight:700}
     surges=[];var n=1+Math.floor(Math.random()*2);
     for(var i=0;i<n;i++)surges.push({at:4.5+Math.random()*(T-9),done:false});
     phase='play';overlay.hidden=true;msg='';lockSpd(true);
-    roundNo.textContent=round+' / '+ROUNDS+'판';
+    roundNo.textContent=L10n('roundOf',round,ROUNDS);
     renderRows();
   }
   function edgeX(){return Math.max(EDGEMIN,EDGE0-(t/T)*(EDGE0-EDGEMIN)-sOff)}
@@ -204,17 +226,17 @@ td.win{background:#1B4650;font-weight:700}
     tot.me+=me.stored;tot.ai+=ai.stored;
     totMeEl.textContent=tot.me;totAiEl.textContent=tot.ai;
     table[round-1]={me:me.stored,ai:ai.stored};renderRows();
-    var r=me.stored>ai.stored?'내가 이겼다! ':(me.stored<ai.stored?'상대가 이겼다… ':'무승부 ');
+    var r=me.stored>ai.stored?L10n('winMe'):(me.stored<ai.stored?L10n('winAi'):L10n('drawT'));
     say(r+me.stored+' : '+ai.stored,2.6);
-    timeTxt.textContent='이번 판 '+me.stored+' : '+ai.stored;
+    timeTxt.textContent=L10n('thisRound',me.stored,ai.stored);
   }
   function afterBetween(){
     if(round>=ROUNDS){
       phase='final';
-      ovTitle.textContent=tot.me>tot.ai?'내가 이겼습니다!':(tot.me<tot.ai?'상대 집게가 이겼습니다':'무승부입니다');
-      ovText.textContent='5판 합산 점수는 나 '+tot.me+'점, 상대 '+tot.ai+'점입니다. 한 번 더 겨뤄 볼까요?';
-      ovBtn.textContent='다시 하기';overlay.hidden=false;ovBtn.focus({preventScroll:true});
-      timeTxt.textContent='최종 결과';
+      ovTitle.textContent=tot.me>tot.ai?L10n('endWin'):(tot.me<tot.ai?L10n('endLose'):L10n('endDraw'));
+      ovText.textContent=L10n('endText',tot.me,tot.ai);
+      ovBtn.textContent=L10n('again');overlay.hidden=false;ovBtn.focus({preventScroll:true});
+      timeTxt.textContent=L10n('final');
     }else{round++;startRound()}
   }
   ovBtn.addEventListener('click',function(){
@@ -243,7 +265,7 @@ td.win{background:#1B4650;font-weight:700}
       c.x=Math.min(c.target,c.x+WALK*spd*dt);
       if(c.x>=c.target){
         if(picked[c.k]||(claimed[c.k]&&claimed[c.k]!==c.id)){
-          c.mode='idle';tip(c,'한발 늦었다!',1.2);if(!c.ai)beep(200,.15,'square',.05);
+          c.mode='idle';tip(c,L10n('late'),1.2);if(!c.ai)beep(200,.15,'square',.05);
         }else{claimed[c.k]=c.id;c.mode='pick';c.timer=PICKT/spd}
       }
     }else if(c.mode==='pick'){
@@ -257,7 +279,7 @@ td.win{background:#1B4650;font-weight:700}
       if(c.x<=SHORE){
         c.x=SHORE;c.mode='idle';
         if(c.carried>0){
-          var pts=Math.round(c.carried*spd);c.stored+=pts;tip(c,'+'+pts+'점',1.3);
+          var pts=Math.round(c.carried*spd);c.stored+=pts;tip(c,L10n('plus',pts),1.3);
           if(!c.ai){beep(600,.08,'triangle',.07);setTimeout(function(){beep(800,.1,'triangle',.07)},80)}
         }
         c.carried=0;c.taken=0;
@@ -270,7 +292,7 @@ td.win{background:#1B4650;font-weight:700}
       var lost=c.carried;c.carried=0;
       if(claimed[c.k]===c.id)delete claimed[c.k];
       c.mode='swept';c.timer=1.1;c.spin=0;splash(c.x,c.y,26);
-      tip(c,lost>0?'조개 '+lost+'개 잃음':'휩쓸림!',1.5);
+      tip(c,lost>0?L10n('lost',lost):L10n('swept'),1.5);
       if(!c.ai)beep(150,.3,'sawtooth',.08);
     }
     if(c.mode==='idle'&&c.queued>0){c.queued--;if(!goPick(c))c.queued=0}
@@ -312,10 +334,10 @@ td.win{background:#1B4650;font-weight:700}
     stepCrab(me,dt,e);stepCrab(ai,dt,e);
     aiStep(ai,dt,e);
     if(e<=EDGEMIN+.5){endRound();return}
-    timeTxt.textContent='만조까지 '+Math.max(0,Math.ceil((T-t)/spd))+'초';
+    timeTxt.textContent=L10n('tideIn',Math.max(0,Math.ceil((T-t)/spd)));
     var busy=me.mode==='swept';
     pickBtn.disabled=!nextFree();
-    var lbl=me.queued>0?'한 번 더 줍기 (대기 '+me.queued+')':'한 번 더 줍기';
+    var lbl=me.queued>0?L10n('pickQ',me.queued):L10n('pick');
     if(pickBtn.textContent!==lbl)pickBtn.textContent=lbl;
     backBtn.disabled=busy||me.x<=SHORE+1||me.mode==='back';
   }
@@ -363,7 +385,7 @@ td.win{background:#1B4650;font-weight:700}
     if(ctx.roundRect)ctx.roundRect(c.x-52,yb,104,26,13);else ctx.rect(c.x-52,yb,104,26);
     ctx.fill();
     ctx.fillStyle='#fff';ctx.font='700 14px "Noto Sans KR",sans-serif';ctx.textAlign='center';
-    ctx.fillText(label+(c.carried>0?' · 조개 '+c.carried:''),c.x,yb+18);
+    ctx.fillText(label+(c.carried>0?L10n('clams',c.carried):''),c.x,yb+18);
     if(c.tmsgT>0&&c.tmsg){
       ctx.font='900 22px "Noto Sans KR",sans-serif';ctx.lineWidth=5;ctx.strokeStyle='rgba(11,33,40,.85)';
       var oy=(1.2-Math.min(1.2,c.tmsgT))*14;
@@ -395,7 +417,7 @@ td.win{background:#1B4650;font-weight:700}
     }
     bucketDraw(me);bucketDraw(ai);
     crabDraw(ai,clock);crabDraw(me,clock);
-    badge(ai,'상대');badge(me,'나');
+    badge(ai,L10n('rival'));badge(me,L10n('me'));
     var wob=warn?7:3;
     ctx.beginPath();ctx.moveTo(e+Math.sin(clock*3)*wob,108);
     for(var y=108;y<=H;y+=12){ctx.lineTo(e+Math.sin(y/22+clock*3)*wob*(1+(y-108)/320),y)}
@@ -406,14 +428,14 @@ td.win{background:#1B4650;font-weight:700}
     ctx.fillStyle='rgba(255,255,255,.5)';
     for(var i=0;i<ambient.length;i++){var a=ambient[i];if(a.x>e){ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,Math.PI*2);ctx.fill()}}
     ctx.fillStyle='#fff';ctx.font='900 20px "Noto Sans KR",sans-serif';ctx.textAlign='center';
-    ctx.fillText('밀물',Math.min(W-50,e+(W-e)/2),136);
+    ctx.fillText(L10n('tide'),Math.min(W-50,e+(W-e)/2),136);
     ctx.fillStyle='rgba(91,181,219,.9)';
     for(i=0;i<drops.length;i++){var p=drops[i];ctx.globalAlpha=Math.max(0,Math.min(1,p.life*2));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}
     ctx.globalAlpha=1;
     if(warn){
       var bx=PH?camX+W/Z/2:W/2,byy=PH?camY+10:150;
       ctx.fillStyle=Math.sin(clock*18)>0?'#E0742A':'#B85A18';ctx.fillRect(bx-150,byy,300,50);
-      ctx.fillStyle='#fff';ctx.font='900 26px "Noto Sans KR",sans-serif';ctx.textAlign='center';ctx.fillText('큰 파도 주의!',bx,byy+35);
+      ctx.fillStyle='#fff';ctx.font='900 26px "Noto Sans KR",sans-serif';ctx.textAlign='center';ctx.fillText(L10n('bigwave'),bx,byy+35);
     }
     if(msgT>0&&msg){
       ctx.font='900 36px "Noto Sans KR",sans-serif';ctx.textAlign='center';ctx.lineWidth=7;ctx.strokeStyle='rgba(11,33,40,.85)';
