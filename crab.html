@@ -163,16 +163,8 @@ applyI18n();
   var phase='intro',round=1,tot={me:0,ai:0},table=[],t=0,T=17,between=0,msg='',msgT=0,clock=0;
   var me,ai,crabs=[],picked={},claimed={},surges=[],sOff=0,sTarget=0,warn=0,drops=[],ambient=[];
 
-  var ac=null;
-  function beep(f,d,type,vol){
-    try{
-      if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();
-      var o=ac.createOscillator(),g=ac.createGain();
-      o.type=type||'sine';o.frequency.value=f;g.gain.value=vol||.06;
-      g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);
-      o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);
-    }catch(e){}
-  }
+  /* no sound: this game is silent by design */
+  function beep(){}
   function say(s,sec){msg=s;msgT=sec||1.6}
   function splash(x,y,n){for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,s=80+Math.random()*220;drops.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-120,life:.6+Math.random()*.5,r:2+Math.random()*5})}}
   function mkCrab(id,laneY,body,leg,isAi){
