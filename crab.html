@@ -77,6 +77,10 @@ td.win{background:#1B4650;font-weight:700}
 .rules li{background:var(--panel);border:1px solid var(--panel-line);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.55;color:var(--ink-soft)}
 .rules b{color:var(--ink)}
 .silence{margin:8px 0 0;max-width:62ch;font-size:13px;line-height:1.55;color:#EAF6F7;background:#12343E;border:1px solid #1F4C58;border-radius:10px;padding:8px 12px}
+
+/* Keep the pick/return buttons always on screen (desktop windows are shorter than the page). */
+.controls{position:sticky;bottom:0;z-index:5;background:var(--ground);padding:8px 0 10px;box-shadow:0 -10px 14px var(--ground)}
+@media (min-width:601px){.stage{width:100%;max-width:max(520px,calc((100vh - 400px)*16/9));margin-inline:auto}}
 </style>
 
 <div class="wrap">
