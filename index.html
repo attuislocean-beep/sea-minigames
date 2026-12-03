@@ -27,6 +27,7 @@ p.lead{margin:0 0 22px;color:var(--soft);line-height:1.6}
 a.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px;text-decoration:none;color:inherit}
 a.card:hover{border-color:var(--go)}
 a.card b{display:block;font-size:20px;margin-bottom:4px}
+h2.series{margin:22px 0 0;font-size:18px}p.seriesd{margin:4px 0 10px;color:var(--soft);font-size:14px;line-height:1.5}
 a.card span{color:var(--soft);font-size:14px;line-height:1.5}
 </style>
 </head>
@@ -37,6 +38,10 @@ a.card span{color:var(--soft);font-size:14px;line-height:1.5}
 <a class="card" href="puffer.html"><b data-i18n="p">복어 빵빵이 대결</b><span data-i18n="pd">두 복어가 동시에 부풀고, 먼저 터지는 쪽이 이깁니다.</span></a>
 <a class="card" href="bubble.html"><b data-i18n="b">물방울 결투</b><span data-i18n="bd">먹물이가 모은 물방울로 빵빵이를 맞히세요.</span></a>
 <a class="card" href="crab.html"><b data-i18n="c">집게돌이 갯벌 대결</b><span data-i18n="cd">밀물이 오기 전에 조개를 주워 바구니에 넣으세요.</span></a>
+<h2 class="series" data-i18n="ts">토끼전 12주 이야기</h2>
+<p class="seriesd" data-i18n="tsd">『삼국사기』에 실린 옛이야기 토끼전을 24편의 소리 없는 미니게임으로 풀어 갑니다.</p>
+<a class="card" href="toki-w1-fri-처방.html"><b data-i18n="t1">처방 조각</b><span data-i18n="t1d">토끼전 1번. 찢어진 처방 쪽지의 빈자리에 맞는 조각을 끼우세요.</span></a>
+<a class="card" href="toki-w1-sat-도장.html"><b data-i18n="t2">도장 먼저</b><span data-i18n="t2d">토끼전 2번. 쪽지 셋 중 우선순위 도장이 가장 높은 것을 누르세요.</span></a>
 </main>
 <script>
 window.L=(function(){var l='';try{l=localStorage.getItem('lang')||''}catch(e){}
@@ -56,9 +61,33 @@ b.onclick=function(){try{localStorage.setItem('lang',L==='ko'?'en':'ko')}catch(e
 d.appendChild(b);host.insertBefore(d,host.firstChild)}};
 </script>
 <script>
-Object.assign(D.ko,{"title": "바다 미니게임", "lead": "바다 생물과 함께하는 1분짜리 대결 게임입니다. 누구나 가볍게 즐길 수 있습니다.", "p": "복어 빵빵이 대결", "pd": "두 복어가 동시에 부풀고, 먼저 터지는 쪽이 이깁니다.", "b": "물방울 결투", "bd": "먹물이가 모은 물방울로 빵빵이를 맞히세요.", "c": "집게돌이 갯벌 대결", "cd": "밀물이 오기 전에 조개를 주워 바구니에 넣으세요."});
-Object.assign(D.en,{"title": "Sea Mini Games", "lead": "Quick one-minute duels with sea creatures. Easy for anyone to enjoy.", "p": "Puffi Showdown", "pd": "Two pufferfish swell at once, and the first to pop wins the round.", "b": "Bubble Duel", "bd": "Hit Puffi with the bubbles Inki charges up.", "c": "Pinchi's Mudflat Duel", "cd": "Pick up clams and basket them before the tide comes in."});
+Object.assign(D.ko,{"title": "바다 미니게임", "lead": "바다 생물과 함께하는 1분짜리 대결 게임입니다. 누구나 가볍게 즐길 수 있습니다.", "p": "복어 빵빵이 대결", "pd": "두 복어가 동시에 부풀고, 먼저 터지는 쪽이 이깁니다.", "b": "물방울 결투", "bd": "먹물이가 모은 물방울로 빵빵이를 맞히세요.", "c": "집게돌이 갯벌 대결", "cd": "밀물이 오기 전에 조개를 주워 바구니에 넣으세요.", "t1": "처방 조각", "t1d": "토끼전 1번. 찢어진 처방 쪽지의 빈자리에 맞는 조각을 끼우세요.", "ts": "토끼전 12주 이야기", "tsd": "『삼국사기』에 실린 옛이야기 토끼전을 24편의 소리 없는 미니게임으로 풀어 갑니다.", "t2": "도장 먼저", "t2d": "토끼전 2번. 쪽지 셋 중 우선순위 도장이 가장 높은 것을 누르세요."});
+Object.assign(D.en,{"title": "Sea Mini Games", "lead": "Quick one-minute duels with sea creatures. Easy for anyone to enjoy.", "p": "Puffi Showdown", "pd": "Two pufferfish swell at once, and the first to pop wins the round.", "b": "Bubble Duel", "bd": "Hit Puffi with the bubbles Inki charges up.", "c": "Pinchi's Mudflat Duel", "cd": "Pick up clams and basket them before the tide comes in.", "t1": "Prescription Pieces", "t1d": "Tale of the Rabbit #1. Fit the right piece into the torn prescription note.", "ts": "The Rabbit Tale: 12 Weeks", "tsd": "The old tale of the rabbit, recorded in the Samguk Sagi, retold in 24 silent mini-games.", "t2": "Stamp First", "t2d": "Tale of the Rabbit #2. Tap the note with the highest priority stamp among the three."});
 applyI18n();
+</script>
+<script id="iabGuide">
+(function(){try{
+var ua=navigator.userAgent||'';
+if(!/Instagram|musical_ly|TikTok|Bytedance|Threads|FBAN|FBAV|KAKAOTALK|NAVER\(inapp|Line\//i.test(ua))return;
+if(document.getElementById('iabBar'))return;
+var ko=(window.L?window.L==='ko':/^ko/i.test(navigator.language||''));
+var android=/Android/i.test(ua);
+var bar=document.createElement('div');bar.id='iabBar';
+bar.style.cssText='box-sizing:border-box;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#12343E;border:1px solid #2B7A8C;color:#EAF6F7;font:14px/1.5 system-ui,sans-serif;display:flex;gap:10px;align-items:center;flex-wrap:wrap';
+var t=document.createElement('span');t.style.cssText='flex:1 1 180px';
+t.textContent=ko?(android?'앱 안 화면에서는 게임이 잘 안 될 수 있어요. 크롬으로 열어 주세요.':'앱 안 화면에서는 게임이 잘 안 될 수 있어요. 오른쪽 아래 ⋯ 를 눌러 Safari로 열어 주세요.'):(android?'The game may not work well inside this app. Please open it in Chrome.':'The game may not work well inside this app. Tap the ⋯ button at the bottom right and choose Open in Safari.');
+bar.appendChild(t);
+if(android){var a=document.createElement('a');
+a.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.href)+';end';
+a.textContent=ko?'크롬으로 열기':'Open in Chrome';
+a.style.cssText='background:#1F8A5B;color:#fff;font-weight:700;text-decoration:none;padding:9px 14px;border-radius:10px;min-height:20px';
+bar.appendChild(a)}
+var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label',ko?'닫기':'Close');
+x.style.cssText='background:none;border:0;color:#9CC3CC;font-size:20px;line-height:1;padding:4px 8px;cursor:pointer';
+x.onclick=function(){bar.parentNode&&bar.parentNode.removeChild(bar)};bar.appendChild(x);
+var host=document.querySelector('.wrap')||document.querySelector('main')||document.body;
+host.insertBefore(bar,host.firstChild);
+}catch(e){}})();
 </script>
 </body>
 </html>

@@ -463,4 +463,28 @@ applyI18n();
 })();
 </script>
 
+<script id="iabGuide">
+(function(){try{
+var ua=navigator.userAgent||'';
+if(!/Instagram|musical_ly|TikTok|Bytedance|Threads|FBAN|FBAV|KAKAOTALK|NAVER\(inapp|Line\//i.test(ua))return;
+if(document.getElementById('iabBar'))return;
+var ko=(window.L?window.L==='ko':/^ko/i.test(navigator.language||''));
+var android=/Android/i.test(ua);
+var bar=document.createElement('div');bar.id='iabBar';
+bar.style.cssText='box-sizing:border-box;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#12343E;border:1px solid #2B7A8C;color:#EAF6F7;font:14px/1.5 system-ui,sans-serif;display:flex;gap:10px;align-items:center;flex-wrap:wrap';
+var t=document.createElement('span');t.style.cssText='flex:1 1 180px';
+t.textContent=ko?(android?'앱 안 화면에서는 게임이 잘 안 될 수 있어요. 크롬으로 열어 주세요.':'앱 안 화면에서는 게임이 잘 안 될 수 있어요. 오른쪽 아래 ⋯ 를 눌러 Safari로 열어 주세요.'):(android?'The game may not work well inside this app. Please open it in Chrome.':'The game may not work well inside this app. Tap the ⋯ button at the bottom right and choose Open in Safari.');
+bar.appendChild(t);
+if(android){var a=document.createElement('a');
+a.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.href)+';end';
+a.textContent=ko?'크롬으로 열기':'Open in Chrome';
+a.style.cssText='background:#1F8A5B;color:#fff;font-weight:700;text-decoration:none;padding:9px 14px;border-radius:10px;min-height:20px';
+bar.appendChild(a)}
+var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label',ko?'닫기':'Close');
+x.style.cssText='background:none;border:0;color:#9CC3CC;font-size:20px;line-height:1;padding:4px 8px;cursor:pointer';
+x.onclick=function(){bar.parentNode&&bar.parentNode.removeChild(bar)};bar.appendChild(x);
+var host=document.querySelector('.wrap')||document.querySelector('main')||document.body;
+host.insertBefore(bar,host.firstChild);
+}catch(e){}})();
+</script>
 </html>
