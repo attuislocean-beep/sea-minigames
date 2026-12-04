@@ -97,6 +97,7 @@ h1{margin:0;font-size:clamp(24px,6vw,32px);font-weight:900;letter-spacing:-.01em
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .tools>span{color:var(--ink-soft);font-size:14px;font-weight:500}
+.spdBox{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}.spdLbl{color:var(--ink-soft);font-size:13px;font-weight:500}.spd{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%;max-width:300px}.spd .sp{padding:0 8px;font-size:14px;min-height:42px}
 .sp{min-height:44px;padding:0 14px;font-size:15px;background:var(--panel);border:1px solid var(--panel-line);color:var(--ink)}
 .sp:hover:not(:disabled){background:var(--panel-line)}
 .sp[aria-pressed="true"]{background:var(--go);border-color:var(--go);color:#fff}
@@ -174,21 +175,20 @@ td.win{background:#1B4650;font-weight:700}
     <div class="overlay" id="overlay">
       <h2 id="ovTitle" data-i18n="title">처방 조각</h2>
       <ul class="card3" id="card3">
-        <li><span class="tag ad" data-i18n="tagAd2">각색</span><span data-i18n="c3">웃기 포인트: 급하다더니 처방이 조각났다. 읽기도 전에 허리부터 굽는 아첨 대감.</span></li>
+        <li><span class="tag ad" data-i18n="tagAd2">각색</span><span data-i18n="c3">웃기 포인트: 급하다더니 처방이 조각났다. 빨리 펼치려다 일이 더 커졌다.</span></li>
       </ul>
       <p id="ovText" data-i18n="ovText">조각을 빈자리로 끌어 넣거나 눌러서 고르세요. 맞히면 허세 게이지가 한 칸 줄고, 틀리거나 시간이 지나면 하트가 하나 줄어듭니다.</p>
       <div class="cut" id="cutBox" hidden></div>
+      <div class="spdBox" id="spdBox">
+        <span class="spdLbl" data-i18n="toolsLbl">속도</span>
+        <div class="spd" role="group" data-i18n-aria="toolsAria" aria-label="시작 속도">
+          <button class="btn sp" type="button" data-s="0.8" aria-pressed="false" data-i18n="spdS">느리게 ×0.8</button>
+          <button class="btn sp" type="button" data-s="1" aria-pressed="true" data-i18n="spdN">보통 ×1</button>
+          <button class="btn sp" type="button" data-s="1.5" aria-pressed="false" data-i18n="spdF">빠르게 ×1.5</button>
+          <button class="btn sp" type="button" data-s="2.2" aria-pressed="false" data-i18n="spdX">아주 빠르게 ×2.2</button>
+        </div>
+      </div>
       <button class="btn" id="ovBtn" type="button" data-i18n="start">대결 시작</button>
-    </div>
-  </div>
-
-  <div class="tools">
-    <span data-i18n="toolsLbl">속도</span>
-    <div class="tools" role="group" data-i18n-aria="toolsAria" aria-label="시작 속도">
-      <button class="btn sp" type="button" data-s="0.8" aria-pressed="false" data-i18n="spdS">느리게 ×0.8</button>
-      <button class="btn sp" type="button" data-s="1" aria-pressed="true" data-i18n="spdN">보통 ×1</button>
-      <button class="btn sp" type="button" data-s="1.5" aria-pressed="false" data-i18n="spdF">빠르게 ×1.5</button>
-      <button class="btn sp" type="button" data-s="2.2" aria-pressed="false" data-i18n="spdX">아주 빠르게 ×2.2</button>
     </div>
   </div>
 
@@ -236,7 +236,7 @@ Object.assign(D.ko,{
 "tagOld":"토끼전","tagAd":"각색","tagAd2":"각색",
 "c1":"용왕의 딸에게 토끼 간이 필요하다는 처방이 나옵니다.",
 "c2":"우리 게임에서는 새우 대감이 찢어진 처방 쪽지를 들고 서두르고, 빵빵이가 빈자리에 맞는 조각을 끼웁니다.",
-"c3":"웃기 포인트: 급하다더니 처방이 조각났다. 읽기도 전에 허리부터 굽는 아첨 대감.",
+"c3":"웃기 포인트: 급하다더니 처방이 조각났다. 빨리 펼치려다 일이 더 커졌다.",
 "ovText":"조각을 빈자리로 끌어 넣거나 눌러서 고르세요. 맞히면 허세 게이지가 한 칸 줄고, 틀리거나 시간이 지나면 하트가 하나 줄어듭니다.",
 "start":"대결 시작","next":"다음 판","again":"다시 하기",
 "toolsLbl":"속도","toolsAria":"시작 속도","spdS":"느리게 ×0.8","spdN":"보통 ×1","spdF":"빠르게 ×1.5","spdX":"아주 빠르게 ×2.2",
@@ -263,7 +263,7 @@ Object.assign(D.en,{
 "tagOld":"Rabbit tale","tagAd":"Our twist","tagAd2":"Our twist",
 "c1":"In the old tale, a prescription says the Dragon King's daughter needs a rabbit's liver.",
 "c2":"In our game, Lord Shrimp rushes in with a torn prescription note, and Puffi fits the right piece into the gap.",
-"c3":"The joke: it was urgent, yet the note fell to pieces. A flatterer who bows before he even reads.",
+"c3":"The joke: it was urgent, yet the note fell to pieces. Rushing to unfold it only made things worse.",
 "ovText":"Drag a piece into the gap, or just tap it. A right pick lowers the boast gauge by one cell. A wrong pick or a timeout costs one heart.",
 "start":"Start","next":"Next round","again":"Play again",
 "toolsLbl":"Speed","toolsAria":"Starting speed","spdS":"Slow ×0.8","spdN":"Normal ×1","spdF":"Fast ×1.5","spdX":"Very fast ×2.2",
