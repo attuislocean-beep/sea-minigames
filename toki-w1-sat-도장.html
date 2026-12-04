@@ -127,7 +127,7 @@ td.win{background:#1B4650;font-weight:700}
 .pc.good{box-shadow:0 0 0 4px #1E8A5A;background:rgba(210,255,225,.85)}
 .pc.bad{box-shadow:0 0 0 4px #C2410C;background:rgba(255,215,200,.85);animation:shake .35s linear}
 .pc.good:disabled,.pc.bad:disabled{opacity:1}
-.story{list-style:none;margin:10px 0 8px;padding:0;display:flex;flex-direction:column;gap:6px;max-width:62ch}.story li{background:var(--panel);border:1px solid var(--panel-line);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.6;color:var(--ink)}.story .tag{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:1px 8px;margin-right:6px;background:#1F4C58;color:#EAF6F7}.story .tag.ad{background:#7A5CC2}</style>
+.story{list-style:none;margin:10px 0 8px;padding:0;display:flex;flex-direction:column;gap:6px;max-width:62ch}.story li{background:var(--panel);border:1px solid var(--panel-line);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.6;color:var(--ink)}.story .tag{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:1px 8px;margin-right:6px;background:#1F4C58;color:#EAF6F7}.story .tag.ad{background:#7A5CC2}.story .fun{display:block;margin-top:4px}</style>
 </head>
 <body>
 <div class="wrap">
@@ -135,7 +135,7 @@ td.win{background:#1B4650;font-weight:700}
     <h1 data-i18n="title">도장 먼저</h1>
     <ul class="story" id="story">
       <li><span class="tag" data-i18n="tagOld">옛이야기</span><span data-i18n="s1"></span></li>
-      <li><span class="tag ad" data-i18n="tagAd">각색</span><span data-i18n="s2"></span></li>
+      <li><span class="tag ad" data-i18n="tagAd">각색</span><span data-i18n="s2"></span><span class="fun" data-i18n="c3"></span></li>
     </ul>
     <p class="sub" data-i18n="sub"></p>
     <p class="silence" id="silenceTxt" data-i18n="silence">소리 없이 1분, 당신은 몇 점?
@@ -178,9 +178,6 @@ td.win{background:#1B4650;font-weight:700}
 
     <div class="overlay" id="overlay">
       <h2 id="ovTitle" data-i18n="title">도장 먼저</h2>
-      <ul class="card3" id="card3">
-        <li><span class="tag ad" data-i18n="tagAd2">각색</span><span data-i18n="c3"></span></li>
-      </ul>
       <p id="ovText" data-i18n="ovText"></p>
       <div class="cut" id="cutBox" hidden></div>
       <div class="spdBox" id="spdBox">
@@ -242,7 +239,7 @@ Object.assign(D.ko,{
 "tagOld":"토끼전","tagAd":"각색","tagAd2":"각색",
 "c1":"바다에는 토끼가 없어 처방을 지을 길이 막힙니다.",
 "c2":"우리 게임에서는 쪽지가 수북이 쌓이고, 먹물이가 우선순위 도장이 가장 높은 쪽지를 골라 용왕의 딸에게 전합니다.",
-"c3":"웃기 포인트: 크고 화려한 왕관 쪽지는 늘 느긋하고, 작은 쪽지가 진짜 급합니다.",
+"c3":"웃기 포인트: 크고 화려한 왕관 쪽지는 급하지 않고, 작은 쪽지가 진짜 급한 처방이다.",
 "ovText":"쪽지를 눌러 고르세요. 도장의 줄 수와 색이 높은 쪽지가 정답입니다. 맞히면 재촉 게이지가 한 칸 줄고, 틀리거나 시간이 지나면 하트가 하나 줄어듭니다.",
 "start":"대결 시작","next":"다음 판","again":"다시 하기",
 "toolsLbl":"속도","toolsAria":"시작 속도","spdS":"느리게 ×0.8","spdN":"보통 ×1","spdF":"빠르게 ×1.5","spdX":"아주 빠르게 ×2.2",
@@ -269,7 +266,7 @@ Object.assign(D.en,{
 "tagOld":"Rabbit tale","tagAd":"Our twist","tagAd2":"Our twist",
 "c1":"In the old tale, there are no rabbits in the sea, so the prescription cannot be filled.",
 "c2":"In our game, notes pile up, and Inki picks the one with the highest priority stamp to hand to the Dragon King's daughter.",
-"c3":"The joke: the big, fancy crown note is always in no hurry. The small one is the real emergency.",
+"c3":"The joke: the big, fancy crown note is not urgent. The small one is the real urgent prescription.",
 "ovText":"Tap a note to pick it. The note whose stamp has more bars and a hotter color is the answer. A right pick lowers the hurry gauge by one cell. A wrong pick or a timeout costs one heart.",
 "start":"Start","next":"Next round","again":"Play again",
 "toolsLbl":"Speed","toolsAria":"Starting speed","spdS":"Slow ×0.8","spdN":"Normal ×1","spdF":"Fast ×1.5","spdX":"Very fast ×2.2",
@@ -540,7 +537,6 @@ function endRound(win,byTime){
   $('winMe').textContent=winsMe;$('winCpu').textContent=winsCpu;
   var over=winsMe>=2||winsCpu>=2;
   var cut=$('cutBox');cut.innerHTML=cutSVG(win);cut.hidden=false;
-  $('card3').hidden=true;
   var ttl=over?(winsMe>=2?L10n('matchWin'):L10n('matchLose')):(win?L10n('roundWin'):(byTime?L10n('roundDraw'):L10n('roundLose')));
   $('ovTitle').textContent=ttl;
   var line=win?L10n('winTxt'):L10n('loseTxt');

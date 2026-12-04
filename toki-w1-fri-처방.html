@@ -115,7 +115,7 @@ td.win{background:#1B4650;font-weight:700}
 @media (max-width:380px){.foe .who{width:84px}.stage{min-height:520px}}
 @media (max-width:360px){.streak{font-size:11px;padding:6px 6px}.hearts{gap:4px;padding:8px}.hearts svg{width:22px}.meRow .who{width:70px}}
 @media (prefers-reduced-motion:reduce){.pbar i.run,.noteBox.shake,.flash.ok,.flash.no{animation-duration:.01s}}
-#puffBox.hop{animation:hop .5s ease-out}#puffBox.shake{animation:shk .5s ease-in-out}@keyframes hop{0%{transform:translateY(0)}35%{transform:translateY(-16px) scale(1.06)}70%{transform:translateY(0)}85%{transform:translateY(-5px)}100%{transform:none}}@keyframes shk{0%,100%{transform:none}20%{transform:translateX(-6px) rotate(-4deg)}50%{transform:translateX(6px) rotate(4deg)}80%{transform:translateX(-3px)}}.warn{position:absolute;right:10px;top:8px;width:38px;height:38px;border-radius:50%;background:#E8456B;color:#fff;font:900 26px/38px system-ui,sans-serif;text-align:center;box-shadow:0 2px 0 rgba(11,33,40,.35);display:none;pointer-events:none;z-index:5}.warn.on{display:block;animation:wpop .7s ease-out}@keyframes wpop{0%{transform:scale(.3)}25%{transform:scale(1.25)}45%{transform:scale(1)}60%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}100%{transform:rotate(0)}}svg.paper{transition:transform .3s ease-in-out}svg.paper.flip{transform:rotate(180deg)}.story{list-style:none;margin:10px 0 8px;padding:0;display:flex;flex-direction:column;gap:6px;max-width:62ch}.story li{background:var(--panel);border:1px solid var(--panel-line);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.6;color:var(--ink)}.story .tag{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:1px 8px;margin-right:6px;background:#1F4C58;color:#EAF6F7}.story .tag.ad{background:#7A5CC2}</style>
+#puffBox.hop{animation:hop .5s ease-out}#puffBox.shake{animation:shk .5s ease-in-out}@keyframes hop{0%{transform:translateY(0)}35%{transform:translateY(-16px) scale(1.06)}70%{transform:translateY(0)}85%{transform:translateY(-5px)}100%{transform:none}}@keyframes shk{0%,100%{transform:none}20%{transform:translateX(-6px) rotate(-4deg)}50%{transform:translateX(6px) rotate(4deg)}80%{transform:translateX(-3px)}}.warn{position:absolute;right:10px;top:8px;width:38px;height:38px;border-radius:50%;background:#E8456B;color:#fff;font:900 26px/38px system-ui,sans-serif;text-align:center;box-shadow:0 2px 0 rgba(11,33,40,.35);display:none;pointer-events:none;z-index:5}.warn.on{display:block;animation:wpop .7s ease-out}@keyframes wpop{0%{transform:scale(.3)}25%{transform:scale(1.25)}45%{transform:scale(1)}60%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}100%{transform:rotate(0)}}svg.paper{transition:transform .3s ease-in-out}svg.paper.flip{transform:rotate(180deg)}.story{list-style:none;margin:10px 0 8px;padding:0;display:flex;flex-direction:column;gap:6px;max-width:62ch}.story li{background:var(--panel);border:1px solid var(--panel-line);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.6;color:var(--ink)}.story .tag{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:1px 8px;margin-right:6px;background:#1F4C58;color:#EAF6F7}.story .tag.ad{background:#7A5CC2}.story .fun{display:block;margin-top:4px}</style>
 </head>
 <body>
 <div class="wrap">
@@ -123,7 +123,7 @@ td.win{background:#1B4650;font-weight:700}
     <h1 data-i18n="title">처방 조각</h1>
     <ul class="story" id="story">
       <li><span class="tag" data-i18n="tagOld">옛이야기</span><span data-i18n="s1"></span></li>
-      <li><span class="tag ad" data-i18n="tagAd">각색</span><span data-i18n="s2"></span></li>
+      <li><span class="tag ad" data-i18n="tagAd">각색</span><span data-i18n="s2"></span><span class="fun" data-i18n="c3">웃기 포인트: 급하다더니 처방이 조각났다. 빨리 펼치려다 일이 더 커졌다.</span></li>
     </ul>
     <p class="sub" data-i18n="sub">찢어진 처방 쪽지의 빈자리에 맞는 조각을 끌어 넣으세요. 새우 대감의 허세 게이지 10칸을 먼저 비우면 이깁니다. 3판 중 2판을 이기면 승리입니다.</p>
     <p class="silence" id="silenceTxt" data-i18n="silence">소리 없이 1분, 당신은 몇 점?
@@ -174,9 +174,6 @@ td.win{background:#1B4650;font-weight:700}
 
     <div class="overlay" id="overlay">
       <h2 id="ovTitle" data-i18n="title">처방 조각</h2>
-      <ul class="card3" id="card3">
-        <li><span class="tag ad" data-i18n="tagAd2">각색</span><span data-i18n="c3">웃기 포인트: 급하다더니 처방이 조각났다. 빨리 펼치려다 일이 더 커졌다.</span></li>
-      </ul>
       <p id="ovText" data-i18n="ovText">조각을 빈자리로 끌어 넣거나 눌러서 고르세요. 맞히면 허세 게이지가 한 칸 줄고, 틀리거나 시간이 지나면 하트가 하나 줄어듭니다.</p>
       <div class="cut" id="cutBox" hidden></div>
       <div class="spdBox" id="spdBox">
@@ -581,7 +578,6 @@ function endRound(win,byTime){
   $('winMe').textContent=winsMe;$('winCpu').textContent=winsCpu;
   var over=winsMe>=2||winsCpu>=2;
   var cut=$('cutBox');cut.innerHTML=cutSVG(win);cut.hidden=false;
-  $('card3').hidden=true;
   var ttl=over?(winsMe>=2?L10n('matchWin'):L10n('matchLose')):(win?L10n('roundWin'):(byTime?L10n('roundDraw'):L10n('roundLose')));
   $('ovTitle').textContent=ttl;
   var line=win?L10n('winTxt'):L10n('loseTxt');
