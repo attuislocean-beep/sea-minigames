@@ -97,7 +97,7 @@ td.win{background:#1B4650;font-weight:700}
 @media (max-width:380px){.foe .who{width:76px}}
 @media (max-width:360px){.streak{font-size:11px;padding:6px 6px}.hearts{gap:4px;padding:8px}.hearts svg{width:22px}.meRow .who{width:64px}}
 @media (prefers-reduced-motion:reduce){.pbar i.run,.noteBox.shake,.flash.ok,.flash.no{animation-duration:.01s}}
-#meBox.hop{animation:hop .6s ease-out}#meBox.shake{animation:shk .5s ease-in-out}@keyframes hop{0%{transform:none}30%{transform:translateY(-30px) rotate(-14deg) scale(1.12)}55%{transform:translateY(-30px) rotate(360deg) scale(1.12)}80%{transform:translateY(0) scale(1.1,.88)}100%{transform:none}}@keyframes shk{0%,100%{transform:none}20%{transform:translateX(-6px) rotate(-4deg)}50%{transform:translateX(6px) rotate(4deg)}80%{transform:translateX(-3px)}}
+
 .warn{position:absolute;right:10px;top:8px;width:38px;height:38px;border-radius:50%;background:#E8456B;color:#fff;font:900 26px/38px system-ui,sans-serif;text-align:center;box-shadow:0 2px 0 rgba(11,33,40,.35);display:none;pointer-events:none;z-index:5}.warn.on{display:block;animation:wpop .7s ease-out}@keyframes wpop{0%{transform:scale(.3)}25%{transform:scale(1.25)}45%{transform:scale(1)}60%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}100%{transform:rotate(0)}}
 .panel{background:rgba(255,246,218,.92);border:3px solid #D8C48A;border-radius:16px;padding:10px 12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#3B2F12;width:100%;max-width:340px;position:relative;overflow:hidden}
 .panel .ask{font-weight:900;font-size:clamp(17px,5vw,22px);letter-spacing:-.01em}
@@ -142,15 +142,33 @@ td.win{background:#1B4650;font-weight:700}
 .foe,.meRow{display:contents}
 .stage .who{width:100%;max-width:none}
 .stage>.timer{grid-column:1/-1;position:absolute}
-#foeBox{grid-column:1;grid-row:2/4;align-self:center}
 .gwrap{grid-column:2/4;grid-row:2}
 .noteBox{grid-column:2/4;grid-row:3;max-width:none}
 .tray{grid-column:2/4;grid-row:4;max-width:none;justify-self:stretch}
-#meBox{grid-column:1;grid-row:4/6;align-self:center}
 .streak{grid-column:2;grid-row:5}
 .hearts{grid-column:3;grid-row:5}
 @media (max-width:380px){.stage{--wcol:80px}.hearts svg{width:22px}}
 .stage .who,.stage .gwrap,.stage .streak,.stage .hearts{position:relative;z-index:1}
+.stage>.duo{z-index:3!important;grid-column:1;grid-row:2/6;align-self:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.duo .who{position:relative;width:84px;flex:none;transform-origin:50% 80%}
+.duo .who svg{width:100%;height:auto;display:block;overflow:visible}
+.who.r-jump{animation:rJump .95s cubic-bezier(.2,.8,.3,1)}
+@keyframes rJump{0%{transform:none}14%{transform:scale(1.3,.68) translateY(8px)}38%{transform:translateY(-40px) scale(.84,1.3) rotate(-14deg)}58%{transform:translateY(-40px) scale(1.25) rotate(340deg)}74%{transform:scale(1.25,.72) translateY(8px) rotate(360deg)}88%{transform:translateY(-10px) rotate(360deg)}100%{transform:none}}
+.who.r-quake{animation:rQuake .9s ease-in-out}
+@keyframes rQuake{0%,100%{transform:none}8%{transform:translateX(-14px) rotate(-22deg) scale(1.15)}22%{transform:translateX(14px) rotate(22deg) scale(.88)}38%{transform:translateX(-12px) rotate(-18deg) scale(1.1)}54%{transform:translateX(12px) rotate(16deg) scale(.92)}70%{transform:translateX(-6px) rotate(-8deg)}85%{transform:translateX(4px) rotate(4deg) scale(.96)}}
+.who.r-recoil{animation:rRecoil .9s ease-out}
+@keyframes rRecoil{0%{transform:none}18%{transform:translate(-16px,12px) rotate(-26deg) scale(.78,1.24)}42%{transform:translate(10px,-8px) rotate(18deg) scale(1.2,.82)}66%{transform:translate(-5px,5px) rotate(-8deg)}100%{transform:none}}
+.who.r-gloat{animation:rGloat .95s ease-in-out}
+@keyframes rGloat{0%{transform:none}14%{transform:translateY(-22px) rotate(-10deg) scale(1.18)}28%{transform:translateY(0) rotate(10deg)}42%{transform:translateY(-22px) rotate(-10deg) scale(1.18)}56%{transform:translateY(0) rotate(10deg)}74%{transform:translateY(-10px) rotate(-5deg) scale(1.08)}100%{transform:none}}
+.who.r-tap{animation:rTap .28s ease-out}
+@keyframes rTap{0%{transform:none}30%{transform:scale(1.2,.8)}62%{transform:scale(.9,1.12) translateY(-6px)}100%{transform:none}}
+.emo{position:absolute;inset:0;pointer-events:none;animation:emoPop .95s ease-out forwards;z-index:3}
+.emo svg{width:100%;height:100%;overflow:visible;display:block}
+.emo.e-tears{animation-name:emoFall}
+@keyframes emoPop{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.25);opacity:1}75%{transform:scale(1.05);opacity:1}100%{transform:scale(1) translateY(-12px);opacity:0}}
+@keyframes emoFall{0%{transform:translateY(-8px) scale(.6);opacity:0}25%{opacity:1;transform:translateY(0) scale(1.1)}100%{transform:translateY(26px) scale(1);opacity:0}}
+@media (max-width:380px){.duo .who{width:70px}}
+@media (prefers-reduced-motion:reduce){.who.r-jump,.who.r-quake,.who.r-recoil,.who.r-gloat,.who.r-tap,.emo{animation-duration:.01s}}
 
 .tray.g6{grid-template-columns:repeat(3,minmax(0,1fr))}
 .it{appearance:none;border:0;background:rgba(255,255,255,.55);border-radius:14px;aspect-ratio:1.75;padding:2px;cursor:pointer;touch-action:manipulation;position:relative;font:inherit;transition:opacity .15s,transform .15s}
@@ -191,8 +209,12 @@ td.win{background:#1B4650;font-weight:700}
     <div class="sand"></div>
     <div class="timer" aria-hidden="true"><i id="tbar"></i></div>
 
+    <div class="duo" aria-hidden="true">
+      <div class="who" id="foeBox"></div>
+      <div class="who" id="meBox"></div>
+    </div>
+
     <div class="foe">
-      <div class="who" id="foeBox" aria-hidden="true"></div>
       <div class="gwrap">
         <div class="lbl"><span data-i18n="gaugeLbl"></span><span id="gaugeNum">10</span></div>
         <div class="gauge" id="gauge" role="img" data-i18n-aria="gaugeAria" aria-label="게이지"></div>
@@ -210,7 +232,6 @@ td.win{background:#1B4650;font-weight:700}
     <div class="tray" id="tray" role="group" data-i18n-aria="trayAria"></div>
 
     <div class="meRow">
-      <div class="who" id="meBox" aria-hidden="true"></div>
       <div class="streak" id="streak" aria-live="polite"></div>
       <div class="hearts" id="hearts" role="img" data-i18n-aria="heartsAria" aria-label="하트"></div>
     </div>
@@ -342,9 +363,9 @@ function renderGauge(){var g=$('gauge');if(!g.children.length){for(var i=0;i<10;
 function renderHearts(){var h=$('hearts'),s='';for(var i=0;i<3;i++)s+=heartSVG(i<hearts);h.innerHTML=s;h.setAttribute('aria-label',L10n('heartsAria',hearts))}
 function renderStreak(){var m=mult();$('streak').textContent=active?L10n('streakFull',streak,(Math.round(m*100)/100)):''}
 function renderRows(){var b=$('rows'),s='';for(var i=0;i<hist.length;i++){var r=hist[i];s+='<tr><td>'+(i+1)+'</td><td class="'+(r.win?'win':'')+'">'+r.h+'</td><td class="'+(r.win?'':'win')+'">'+r.g+'</td></tr>'}b.innerHTML=s}
-function setFace(m,ms){var pb=$('meBox');pb.innerHTML=G.heroSVG(m);pb.classList.toggle('hop',m==='happy');pb.classList.toggle('shake',m==='cry');clearTimeout(setFace.t);if(ms)setFace.t=setTimeout(function(){pb.innerHTML=G.heroSVG('idle');pb.classList.remove('hop','shake')},ms)}
+function setFace(m,ms){var pb=$('meBox');pb.innerHTML=G.heroSVG(m);clearTimeout(setFace.t);if(ms)setFace.t=setTimeout(function(){pb.innerHTML=G.heroSVG('idle')},ms)}
 function act(el,cls,ms){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);clearTimeout(el['_t'+cls]);el['_t'+cls]=setTimeout(function(){el.classList.remove(cls)},ms)}
-function setFoe(m,ms){var fb=$('foeBox');fb.innerHTML=G.foeSVG(m);var rc={pleased:'sheep',upset:'jump',shock:'jolt'}[m];if(rc)act(fb,rc,850);clearTimeout(setFoe.t);if(ms)setFoe.t=setTimeout(function(){fb.innerHTML=G.foeSVG('idle')},ms)}
+function setFoe(m,ms){var fb=$('foeBox');fb.innerHTML=G.foeSVG(m);clearTimeout(setFoe.t);if(ms)setFoe.t=setTimeout(function(){fb.innerHTML=G.foeSVG('idle')},ms)}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function rnd(a,b){return a+Math.random()*(b-a)}
 function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
@@ -537,8 +558,8 @@ G={
    var b=$('tray').children[k];if(!b)return 'more';
    var id=+b.getAttribute('data-i'),it=cur.items[id];
    act($('pk'),'press',300);
-   if(it.on){act($('meBox'),'squish',340);it.on=false;cur.sum-=it.w;cur.stack=cur.stack.filter(function(x){return x!==id});refresh(cur);return 'more'}
-   act($('meBox'),'puff',440);it.on=true;cur.sum+=it.w;cur.stack.push(id);refresh(cur,id);
+   if(it.on){it.on=false;cur.sum-=it.w;cur.stack=cur.stack.filter(function(x){return x!==id});refresh(cur);return 'more'}
+   it.on=true;cur.sum+=it.w;cur.stack.push(id);refresh(cur,id);
    if(cur.sum===cur.N){b.classList.add('good');return 'right'}
    if(cur.sum>cur.N){b.classList.add('bad');return 'wrong'}
    return 'more'
@@ -606,18 +627,30 @@ function nextProblem(){
   if(G.demo){p.locked=true;tr.classList.add('wait');$('pbar').className='pause';G.demo(p,startIn)}
   else startIn()
 }
+var EMO={
+ stars:'<svg viewBox="0 0 100 100"><path d="M8,22l4,10l10,4l-10,4l-4,10l-4,-10l-10,-4l10,-4z" fill="#FFF3A0" stroke="#E0A81F" stroke-width="3"/><path d="M90,6l5,12l12,5l-12,5l-5,12l-5,-12l-12,-5l12,-5z" fill="#FFF3A0" stroke="#E0A81F" stroke-width="3"/><path d="M50,-12l4,9l9,4l-9,4l-4,9l-4,-9l-9,-4l9,-4z" fill="#7FE0F5" stroke="#2B9BB8" stroke-width="3"/></svg>',
+ tears:'<svg viewBox="0 0 100 100"><path d="M14,52q-10,16 0,24q10,-8 0,-24z" fill="#4FB3E0"/><path d="M86,52q-10,16 0,24q10,-8 0,-24z" fill="#4FB3E0"/><path d="M30,70q-8,12 0,18q8,-6 0,-18z" fill="#8ACFF0"/><path d="M70,70q-8,12 0,18q8,-6 0,-18z" fill="#8ACFF0"/></svg>',
+ anger:'<svg viewBox="0 0 100 100"><path d="M70,4q10,4 10,16M94,4q-10,4 -10,16M70,38q10,-4 10,-16M94,38q-10,-4 -10,-16" stroke="#D6283A" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="14" cy="10" r="7" fill="#fff" opacity=".85"/><circle cx="4" cy="26" r="5" fill="#fff" opacity=".7"/></svg>',
+ laugh:'<svg viewBox="0 0 100 100"><path d="M86,6l12,-8M92,24l14,0M86,42l12,8" stroke="#E0A81F" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M8,16l4,10l10,4l-10,4l-4,10l-4,-10l-10,-4l10,-4z" fill="#FFF3A0" stroke="#E0A81F" stroke-width="3"/></svg>'
+};
+function kick(el,c){if(!el)return;el.classList.remove('r-jump','r-quake','r-recoil','r-gloat','r-tap');void el.offsetWidth;el.classList.add(c);clearTimeout(el._kt);el._kt=setTimeout(function(){el.classList.remove(c)},1000)}
+function emote(el,k){if(!el)return;var e=document.createElement('i');e.className='emo e-'+k;e.innerHTML=EMO[k];el.appendChild(e);setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},950)}
+function duoReact(ok){var me=$('meBox'),foe=$('foeBox');
+ if(ok){kick(me,'r-jump');emote(me,'stars');kick(foe,'r-gloat');emote(foe,'laugh')}
+ else{kick(me,'r-quake');emote(me,'tears');kick(foe,'r-quake');emote(foe,'anger')}}
 function wrong(timeout){
-  setFace('cry',1100);setFoe('upset',1000);streak=0;hearts--;renderHearts();renderStreak();flash(false);
+  setFace('cry',1100);setFoe('upset',1000);duoReact(false);streak=0;hearts--;renderHearts();renderStreak();flash(false);
   lockTray();
   if(hearts<=0)setTimeout(function(){endRound(false,false)},350)
 }
 function right(){
-  setFace('happy',900);setFoe('pleased',900);streak++;gauge--;renderGauge();renderStreak();flash(true);
+  setFace('happy',900);setFoe('pleased',900);duoReact(true);streak++;gauge--;renderGauge();renderStreak();flash(true);
   lockTray();
   if(gauge<=0)setTimeout(function(){endRound(true,false)},350)
 }
 function pick(k){
   if(!active||answered||!cur||cur.locked)return;
+  kick($('meBox'),'r-tap');kick($('foeBox'),'r-tap');
   var r=G.tap(k);
   if(r==='more')return;
   answered=true;
