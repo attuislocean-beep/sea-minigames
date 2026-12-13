@@ -634,5 +634,47 @@ var host=document.querySelector('.wrap')||document.querySelector('main')||docume
 host.insertBefore(bar,host.firstChild);
 }catch(e){}})();
 </script>
+<script id="shareAdd">
+/* 결과 공유 문구 버튼: 한 판(3판 2선승)이 끝나면 복사할 글을 보여 줍니다. 소리 없음, 외부 전송 없음. */
+(function(){
+  var ov=document.getElementById('overlay'),ob=document.getElementById('ovBtn');
+  if(!ov||!ob)return;
+  var T={ko:{share:'결과 공유',copied:'복사했습니다',win:'소리 없이 1분, 「%t」 %s로 이겼어요! 당신은?',lose:'소리 없이 1분, 「%t」 %s로 아깝게 졌어요. 이길 수 있나요?'},
+         en:{share:'Share result',copied:'Copied',win:'One silent minute: I beat "%t" %s! Can you?',lose:'One silent minute: I lost "%t" %s. Can you win?'}};
+  var b=document.createElement('button');
+  b.type='button';b.className='btn';b.id='shareBtn';b.hidden=true;
+  b.style.cssText='background:#2a5a6a;font-size:16px;min-height:44px';
+  ob.parentNode.insertBefore(b,ob.nextSibling);
+  function lang(){return (document.documentElement.lang||'ko').slice(0,2)==='en'?'en':'ko'}
+  function num(id){var e=document.getElementById(id);return e?(parseInt(e.textContent,10)||0):0}
+  function title(){var h=document.querySelector('h1');return h?h.textContent.trim():document.title}
+  function build(){
+    var l=lang(),me=num('winMe'),cpu=num('winCpu'),s=me+':'+cpu;
+    var u=location.href.split('#')[0].split('?')[0]+'?from=share';
+    return T[l][me>=cpu?'win':'lose'].replace('%t',title()).replace('%s',s)+'\n'+u;
+  }
+  function refresh(){
+    var over=ob.getAttribute('data-over')==='1'&&!ov.hidden;
+    b.hidden=!over;
+    if(over)b.textContent=T[lang()].share;
+  }
+  function done(){b.textContent=T[lang()].copied;setTimeout(function(){b.textContent=T[lang()].share},1800)}
+  function fallback(t){
+    var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:-999px';
+    document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);done();
+  }
+  b.addEventListener('click',function(){
+    var t=build();
+    try{
+      if(navigator.share){navigator.share({text:t}).catch(function(){});return}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t)});return}
+    }catch(e){}
+    fallback(t);
+  });
+  new MutationObserver(refresh).observe(ob,{attributes:true,attributeFilter:['data-over']});
+  new MutationObserver(refresh).observe(ov,{attributes:true,attributeFilter:['hidden']});
+  refresh();
+})();
+</script>
 </body>
 </html>
