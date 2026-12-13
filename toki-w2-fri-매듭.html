@@ -734,7 +734,7 @@ host.insertBefore(bar,host.firstChild);
   function title(){var h=document.querySelector('h1');return h?h.textContent.trim():document.title}
   function build(){
     var l=lang(),me=num('winMe'),cpu=num('winCpu'),s=me+':'+cpu;
-    var u=location.href.split('#')[0].split('?')[0]+'?from=share';
+    var u=location.href.split('#')[0].split('?')[0]+'?ref=share';
     return T[l][me>=cpu?'win':'lose'].replace('%t',title()).replace('%s',s)+'\n'+u;
   }
   function refresh(){
