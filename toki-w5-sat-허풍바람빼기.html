@@ -525,12 +525,26 @@ function mkBtn(i,inner){var b=document.createElement('button');b.type='button';b
 var flipped=false;
 
 /* ---------- Game 10: Deflate the Boast. Pick the bubble that matches the real mark on the crown ---------- */
-var KING_BASE='<ellipse cx="0" cy="100" rx="94" ry="52" fill="#B3262E"/><ellipse cx="0" cy="36" rx="80" ry="76" fill="#F7D9AE"/><path d="M-50 64Q0 150 50 64Q36 124 0 132Q-36 124 -50 64Z" fill="#fff" stroke="#D8C9A8" stroke-width="3"/><path d="M-62 -34L-72 -98L-34 -66L0 -110L34 -66L72 -98L62 -34Z" fill="#F2B544" stroke="#B9801A" stroke-width="6" stroke-linejoin="round"/><circle cx="0" cy="-88" r="8" fill="#E8456B"/>';
+var KD='#1B1538',KI='#254452';
+var KING_BASE='<defs><radialGradient id="kgH" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#3FE0F2"/><stop offset=".6" stop-color="#00C8E2"/><stop offset="1" stop-color="#0098B8"/></radialGradient></defs>'
++'<g transform="rotate(-10 -88 10)"><ellipse cx="-88" cy="10" rx="20" ry="36" fill="#F28A74" stroke="'+KD+'" stroke-width="6"/><rect x="-92" y="-14" width="5" height="34" rx="2.5" fill="#FFC4B4"/></g>'
++'<g transform="rotate(10 88 10)"><ellipse cx="88" cy="10" rx="20" ry="36" fill="#F28A74" stroke="'+KD+'" stroke-width="6"/><rect x="87" y="-14" width="5" height="34" rx="2.5" fill="#FFC4B4"/></g>'
++'<path d="M-62 -42L-70 -68L-48 -52Z" fill="#F7D4E4" stroke="'+KD+'" stroke-width="5" stroke-linejoin="round"/><path d="M62 -42L70 -68L48 -52Z" fill="#F7D4E4" stroke="'+KD+'" stroke-width="5" stroke-linejoin="round"/>'
++'<circle cx="0" cy="30" r="75" fill="url(#kgH)" stroke="'+KD+'" stroke-width="7"/>'
++'<ellipse cx="0" cy="48" rx="47" ry="36" fill="#C4FCF4"/>'
++'<circle cx="-50" cy="24" r="9" fill="#D8A6CF"/><circle cx="50" cy="24" r="9" fill="#D8A6CF"/>'
++'<path d="M-62 40Q-50 56 -22 55M62 40Q50 56 22 55" stroke="#fff" stroke-opacity=".85" stroke-width="6" fill="none" stroke-linecap="round"/>'
++'<path d="M-8 67H8L0 79Z" fill="#E8FFFF"/>'
++'<path d="M-52 -44Q-52 -76 -40 -70Q-34 -82 -20 -72Q-10 -86 0 -72Q10 -86 20 -72Q34 -82 40 -70Q52 -76 52 -44Z" fill="#FFD23A" stroke="'+KD+'" stroke-width="5" stroke-linejoin="round"/>'
++'<rect x="-53" y="-52" width="106" height="14" rx="4" fill="#E3A41D" stroke="'+KD+'" stroke-width="5"/>'
++'<circle cx="-26" cy="-60" r="4.5" fill="#7FEAFF"/><circle cx="0" cy="-62" r="4.5" fill="#E8456B"/><circle cx="26" cy="-60" r="4.5" fill="#7FEAFF"/>'
++'<path d="M86 -40L66 0" stroke="#C9A24A" stroke-width="3.5" stroke-linecap="round"/>'
++'<circle cx="92" cy="-62" r="25" fill="#E8456B" stroke="'+KD+'" stroke-width="5"/><circle cx="92" cy="-62" r="17" fill="#FDEFF4"/><path d="M92 -76L95 -65L106 -62L95 -59L92 -48L89 -59L78 -62L89 -65Z" fill="#FFB400"/>';
 var KING_FACE={
- idle:'<circle cx="-30" cy="18" r="9" fill="#1B1538"/><circle cx="30" cy="18" r="9" fill="#1B1538"/><path d="M-14 50q14 8 28 0" stroke="#1B1538" stroke-width="5" fill="none" stroke-linecap="round"/>',
- pleased:'<path d="M-42 20q12 -16 24 0" stroke="#1B1538" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M18 20q12 -16 24 0" stroke="#1B1538" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-18 44q18 22 36 0Z" fill="#8B2E4E" stroke="#1B1538" stroke-width="4" stroke-linejoin="round"/>',
- upset:'<circle cx="-30" cy="22" r="8" fill="#1B1538"/><circle cx="30" cy="22" r="8" fill="#1B1538"/><path d="M-48 2l28 8M48 2l-28 8" stroke="#1B1538" stroke-width="6" stroke-linecap="round"/><path d="M-14 56q14 -10 28 0" stroke="#1B1538" stroke-width="5" fill="none" stroke-linecap="round"/>',
- shock:'<circle cx="-30" cy="16" r="12" fill="#fff" stroke="#1B1538" stroke-width="4"/><circle cx="30" cy="16" r="12" fill="#fff" stroke="#1B1538" stroke-width="4"/><circle cx="-30" cy="16" r="5" fill="#1B1538"/><circle cx="30" cy="16" r="5" fill="#1B1538"/><ellipse cx="0" cy="54" rx="9" ry="12" fill="#8B2E4E" stroke="#1B1538" stroke-width="4"/>'
+ idle:'<path d="M-48 -22Q-28 -32 -8 -24M48 -22Q28 -32 8 -24" stroke="'+KI+'" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-52 9Q-30 -10 -8 9M52 9Q30 -10 8 9" stroke="'+KI+'" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-22 40H22Q16 56 0 56Q-16 56 -22 40Z" fill="'+KI+'" stroke="'+KI+'" stroke-width="3" stroke-linejoin="round"/><ellipse cx="0" cy="52" rx="10" ry="3.5" fill="#D0476A"/>',
+ pleased:'<path d="M-48 -26Q-28 -38 -8 -28M48 -26Q28 -38 8 -28" stroke="'+KI+'" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-52 6Q-30 -14 -8 6M52 6Q30 -14 8 6" stroke="'+KI+'" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-26 38H26Q22 64 0 64Q-22 64 -26 38Z" fill="'+KI+'" stroke="'+KI+'" stroke-width="3" stroke-linejoin="round"/><ellipse cx="0" cy="58" rx="12" ry="4.5" fill="#D0476A"/>',
+ upset:'<path d="M-50 -14L-10 -24M50 -14L10 -24" stroke="'+KI+'" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="-30" cy="4" r="7" fill="'+KI+'"/><circle cx="30" cy="4" r="7" fill="'+KI+'"/><path d="M-16 58Q0 44 16 58" stroke="'+KI+'" stroke-width="6" fill="none" stroke-linecap="round"/>',
+ shock:'<path d="M-48 -30Q-28 -40 -8 -32M48 -30Q28 -40 8 -32" stroke="'+KI+'" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="-30" cy="2" r="12" fill="#fff" stroke="'+KI+'" stroke-width="4"/><circle cx="30" cy="2" r="12" fill="#fff" stroke="'+KI+'" stroke-width="4"/><circle cx="-30" cy="2" r="5" fill="'+KI+'"/><circle cx="30" cy="2" r="5" fill="'+KI+'"/><ellipse cx="0" cy="54" rx="9" ry="12" fill="'+KI+'"/>'
 };
 function kingG(m){return '<g>'+KING_BASE+'<g>'+(KING_FACE[m]||KING_FACE.idle)+'</g></g>'}
 function tbSVG(m){return sv(kingG(m))}
