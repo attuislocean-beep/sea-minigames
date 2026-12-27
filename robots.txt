@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://attuislocean-beep.github.io/sea-minigames/sitemap.xml
